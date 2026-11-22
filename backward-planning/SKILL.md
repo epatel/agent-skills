@@ -1,6 +1,6 @@
 ---
 name: backward-planning
-description: Plan by reasoning backwards from a vivid success outcome to the goals that produce it. Use when the user wants to "plan", "figure out how to get to X", "work backward", "start with the end in mind", "what needs to be true for", or when scoping a feature, project, migration, or roadmap. Especially useful when the destination is clearer than the path, or when forward brainstorming is producing scattered tasks without a shared target.
+description: Plan by reasoning backwards from a vivid success outcome to the goals that produce it. Use when the user wants to "plan", "figure out how to get to X", or "work backward". Also use for "start with the end in mind", "what needs to be true for", or when scoping a feature, project, migration, or roadmap. Especially useful when the destination is clearer than the path, or when forward brainstorming produces scattered tasks without a shared target.
 ---
 
 # Backward Planning
@@ -17,10 +17,10 @@ Skip for one-shot fixes and work where the action is the goal.
 
 ## Method
 
-1. **Outcome.** 3–7 concrete bullets on the world after success: what people observe, what is measurably true, what pain is gone, who notices. If you cannot picture it sharply, ask the user before going on.
-2. **Success criteria.** Each one observable by someone other than the implementer, binary or thresholded, and about the end state, not the work. Bad: "Refactored auth." Good: "No call site imports `legacy_auth.*`; p95 login ≤ 200ms."
+1. **Outcome.** 3–7 concrete bullets on the world after success: what people observe, what is measurably true, what pain is gone, who notices. If you cannot picture it sharply, ask the user before you continue.
+2. **Success criteria.** Each one observable by someone other than the implementer, binary or thresholded, and about the end state, not the work. Bad: "Refactored auth." Good: "No call site imports `legacy_auth.*`, and p95 login ≤ 200ms."
 3. **Precondition tree.** From each criterion, ask "what must be true just before this?" until you reach something true today. Nodes are **states, not verbs** ("tokens are validated", not "validate tokens"). Mark nodes that are true today and stop expanding there.
-4. **Goals.** Each edge from a true-today leaf toward the root is a goal: **name** (outcome-shaped), **done when** (the state it produces), **depends on**, **roughly** (S/M/L and a one-line approach). Order by dependency and mark parallel branches.
+4. **Goals.** Each edge from a true-today leaf toward the root is a goal. Give each goal four fields: **name** (outcome-shaped), **done when** (the state it produces), **depends on**, **roughly** (S/M/L and a one-line approach). Order by dependency and mark parallel branches.
 
 ```mermaid
 graph RL
@@ -43,9 +43,9 @@ Keep each section tight. Implementation detail belongs in each goal's own plan.
 
 ## Anti-patterns to refuse
 
-- **Skipping the outcome** ("let's just list tasks") — forward planning in disguise.
+- **Skipping the outcome** (going straight to a task list) — forward planning in disguise.
 - **Verbs as nodes.** Rephrase as states.
-- **Endless expansion.** Wrong altitude (zoom out) or an undefined outcome (go back to step 1).
+- **Endless expansion.** Wrong altitude (move up a level) or an undefined outcome (return to step 1).
 - **Goal = outcome.** Find at least one non-trivial precondition.
 
 ## Quick mode

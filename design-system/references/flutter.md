@@ -1,12 +1,12 @@
 # Flutter adapter
 
-Emit `app_tokens.dart` from `design-tokens.json`. Flutter's `ThemeData`/`ColorScheme` only covers a subset of semantic roles, so the idiomatic approach is: map what fits into `ColorScheme`, and carry the full semantic set (plus spacing/radii/type) in `ThemeExtension`s. Resolve all aliases to literal values when emitting — Dart has no `{...}` references.
+Emit `app_tokens.dart` from `design-tokens.json`. Flutter's `ThemeData`/`ColorScheme` only covers a subset of semantic roles. So the idiomatic approach is: map what fits into `ColorScheme`. Carry the full semantic set (plus spacing/radii/type) in `ThemeExtension`s. Resolve all aliases to literal values when emitting — Dart has no `{...}` references.
 
 ## What goes where
 
 - **`ColorScheme`** — the roles Material widgets read automatically: `surface`, `onSurface`, `primary`, `onPrimary`, `error`, `onError`, `outline`. Map semantic tokens onto these so stock widgets theme correctly.
 - **`ThemeExtension` (`AppColors`)** — the complete semantic color set, including roles `ColorScheme` lacks (`surfaceRaised`, `textSecondary`, `textMuted`, `borderStrong`, `accentHover`, `focusRing`, status colors). This is what app code reads.
-- **`ThemeExtension`s for non-color tokens** — `AppSpacing`, `AppRadii`, `AppTypography`. These are theme-independent, so a single instance is reused by both light and dark themes.
+- **`ThemeExtension`s for non-color tokens** — `AppSpacing`, `AppRadii`, `AppTypography`. These are theme-independent, so both light and dark themes reuse a single instance.
 
 ## Pattern
 
@@ -136,6 +136,6 @@ Container(color: colors.surface, padding: EdgeInsets.all(space.s4));
 
 - **Emit literal `Color(0xFFRRGGBB)`** — resolve every alias at generation time. Add the source semantic name as a trailing `//` comment if it aids review.
 - **Naming**: `text-primary` → `textPrimary` (camelCase). Spacing/radius steps → `s4`, `md`.
-- **Generate `copyWith` and `lerp` for every field** of each extension; missing fields silently drop on theme interpolation. For theme-independent extensions, `lerp` can return `this`.
-- **Adding a theme**: add another `static const AppColors x = …`, build one more `ThemeData`, and wire it to whatever drives `themeMode`. Spacing/radii instances are shared unchanged.
-- Use `ThemeMode.system` for OS-follow; switch to `.light`/`.dark` for an explicit user choice.
+- **Generate `copyWith` and `lerp` for every field** of each extension. Missing fields silently drop on theme interpolation. For theme-independent extensions, `lerp` can return `this`.
+- **Adding a theme**: add another `static const AppColors x = …`, build one more `ThemeData`, and wire it to whatever drives `themeMode`. Both themes share the spacing/radii instances unchanged.
+- Use `ThemeMode.system` for OS-follow. Switch to `.light`/`.dark` for an explicit user choice.

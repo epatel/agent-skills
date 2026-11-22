@@ -35,15 +35,15 @@ Claude reads the `description` field in each `SKILL.md` to decide when a skill a
 
 ## Install
 
-Install skills per project. A project skill lives in `.claude/skills/` inside the repository and is committed with it. Then every collaborator, worktree, and fresh clone gets the same version, and the skill triggers only in projects where it applies.
+Install skills per project. A project skill lives in `.claude/skills/` inside the repository, and you commit it with the repository. Then every collaborator, worktree, and fresh clone gets the same version, and the skill triggers only in projects where it applies.
 
 1. Go to the root of the project.
-2. Copy the skills that the project needs from the latest release. Releases are tagged `vYYYY.MM.DD`, with `.2`, `.3` for later releases the same day. `main` may hold unreleased changes.
+2. Copy the skills that the project needs from the latest release. Each release has a tag `vYYYY.MM.DD`, with `.2`, `.3` for later releases the same day. `main` may hold unreleased changes.
    ```sh
    REPO=https://github.com/epatel/agent-skills.git
    TAG=$(git ls-remote --tags --refs "$REPO" | sed 's|.*/||' | sort -V | tail -1)
    SRC=$(mktemp -d) && echo "clone in $SRC"
-   # An annotated tag makes git print "... is not a commit!"; that warning is harmless.
+   # An annotated tag makes git print "... is not a commit!". That warning is harmless.
    git -c advice.detachedHead=false clone -q --depth 1 --branch "$TAG" "$REPO" "$SRC" && echo "agent-skills $TAG"
    mkdir -p .claude/skills
    cp -R "$SRC/focused-refactor" .claude/skills/
@@ -68,4 +68,4 @@ A personal install in `~/.claude/skills/` loads the skill in every project on th
 
 ## License
 
-MIT. See [LICENSE](LICENSE). `ste-writing` is adapted from another MIT-licensed work and keeps that notice in `ste-writing/LICENSE.txt`.
+MIT. See [LICENSE](LICENSE). `ste-writing` adapts another MIT-licensed work and keeps that notice in `ste-writing/LICENSE.txt`.

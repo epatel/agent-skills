@@ -18,7 +18,7 @@
   "copied": {
     "cards/standing-defaults.md": {
       "pattern": "standing-defaults",
-      "sha256": "8539dbdf33ba63de33d1af1f02f6bbfd53d92178ccfbf26b1a88a20e886f7b8a"
+      "sha256": "74a8265d10ffc9dc9c67df5d8bc3a97cfba86551f77837b8af5bbbc22f1fe571"
     }
   },
   "skills_release": "v2026.11.14",

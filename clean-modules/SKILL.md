@@ -1,6 +1,6 @@
 ---
 name: clean-modules
-description: Restore module boundaries — one public surface per module, dependencies flowing one direction, no internals imported across modules, rules enforced in CI. Use when you see circular imports, deep relative paths (`../../../foo/bar`), confusion about "where does this live", one module's helpers imported all over the codebase, domain code importing framework or database code, or a "utils" / "common" / "shared" module that has become a kitchen sink. Skip for single-file scripts and projects under ~5 modules.
+description: Restore module boundaries — one public surface per module, dependencies flowing one direction, no internals imported across modules, rules enforced in CI. Use when you see circular imports, deep relative paths (`../../../foo/bar`), or confusion about "where does this live". Also use when one module's helpers are imported all over the codebase, or when domain code imports framework or database code. A "utils" / "common" / "shared" module that has become a kitchen sink is another trigger. Skip for single-file scripts and projects under ~5 modules.
 ---
 
 # Clean Modules
@@ -32,13 +32,13 @@ Skip for single-file scripts, notebooks, projects under ~5 modules, and prototyp
    ```
 
    `domain` imports nothing project-internal. Feature modules with a shared kernel, or ports and adapters, are fine too — the smells choose the shape, not an acronym.
-3. **One public surface per module** (`index.ts`, `__init__.py`, `mod.rs`, a package's public types). Everything else is internal. A caller needing an internal either gets it promoted on purpose or moves into the module.
+3. **One public surface per module** (`index.ts`, `__init__.py`, `mod.rs`, a package's public types). Everything else is internal. A caller that needs an internal has two options: promote the internal to the public surface on purpose, or move the caller into the module.
 4. **Fix one violation per change**, each shippable alone:
    - Cycle → move the shared piece down, or invert one edge with an interface owned by the inner side.
    - Deep import → re-export from the surface, or move the consumer in.
    - Junk drawer → split by the concepts inside (`date`, `money`, `string`), then delete it.
    - Layer inversion → interface in the inner layer, implementation in the outer.
-5. **Enforce the rule in CI**, or it decays within months. Use a boundary checker that fails the build: `dependency-cruiser` / `eslint-plugin-boundaries` (JS/TS), `import-linter` contracts (Python), ArchUnit (JVM), `go-cleanarch` or a `go list` check (Go). In Rust, crate and `pub(crate)` visibility do most of it; split crates where a boundary must be hard, since clippy has no boundary lints.
+5. **Enforce the rule in CI**, or it decays within months. Use a boundary checker that fails the build: `dependency-cruiser` / `eslint-plugin-boundaries` (JS/TS), `import-linter` contracts (Python), ArchUnit (JVM), `go-cleanarch` or a `go list` check (Go). In Rust, crate and `pub(crate)` visibility do most of it. Split crates where a boundary must be hard, because clippy has no boundary lints.
 
 ## Output format
 

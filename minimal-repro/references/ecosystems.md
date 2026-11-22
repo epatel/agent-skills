@@ -1,6 +1,6 @@
 # Matching versions per ecosystem
 
-For each ecosystem: where the project records the resolved versions, how to pin them in the repro, and how to print the version at run time. Always read the resolved version from the lockfile. The manifest gives only a range.
+For each ecosystem, the table shows where the project records the resolved versions. It also shows how to pin them in the repro and how to print the version at run time. Always read the resolved version from the lockfile. The manifest gives only a range.
 
 | Ecosystem | Runtime version | Resolved package versions | Pin in the repro | Print at run time |
 | --- | --- | --- | --- | --- |
@@ -19,4 +19,4 @@ For each ecosystem: where the project records the resolved versions, how to pin 
 - **Native and platform parts.** Packages with native code, platform channels, or OS APIs can behave differently on another OS or architecture. Record both and report a difference.
 - **Project patches.** Check for `patches/`, `patch-package`, vendored copies, and forks in the manifest. A repro against the upstream package does not have those patches.
 - **Build mode.** Debug and release, JIT and AOT, and dev and prod bundles can differ. Run the repro in the mode where the project shows the behavior.
-- **Two versions side by side.** To compare versions, use two repro directories that are the same except for the pin, and run the same program in both.
+- **Two versions side by side.** To compare versions, use two repro directories that are the same except for the pin. Run the same program in both.

@@ -1,6 +1,6 @@
 ---
 name: adt-types
-description: Turn anemic records whose fields are read and written across the codebase into Abstract Data Types with hidden representation and invariants enforced inside. Use when callers reach into a struct's fields, when invariants are re-checked at every call site, when changing the internal representation would ripple through the codebase, or when free functions taking a record as first argument carry its logic. Skip for transparent data (DTOs, on-the-wire payloads, value objects without invariants) where representation IS the contract.
+description: Turn anemic records whose fields are read and written across the codebase into Abstract Data Types with hidden representation and invariants enforced inside. Use when callers reach into a struct's fields or when invariants are re-checked at every call site. Also use when changing the internal representation would ripple through the codebase, or when free functions taking a record as first argument carry its logic. Skip for transparent data (DTOs, on-the-wire payloads, value objects without invariants) where representation IS the contract.
 ---
 
 # Abstract Data Types
@@ -23,7 +23,7 @@ Skip for DTOs, JSON/protobuf payloads, config objects, invariant-free value obje
 2. **Operations from the callers.** Grep every call site and collapse them into the few operations they actually need. One caller is not enough to justify an operation.
 3. **Hide the representation.** Make storage private with the language's real mechanism. Derived values (`total`) become operations, never settable fields. Collections go out as copies or read-only views.
 4. **Enforce inside.** Constructors validate, mutators preserve. A check that cannot run inside (needs I/O) makes the operation return an error, not succeed silently.
-5. **Migrate one caller at a time.** Make the field private first and let the compiler or a grep for `\.field\b` list the sites. A temporary shim is fine; delete it when the last caller moves.
+5. **Migrate one caller at a time.** Make the field private first and let the compiler or a grep for `\.field\b` list the sites. A temporary shim is fine. Delete it when the last caller moves.
 
 Done when only code inside the type touches the representation — swapping `Vec` for `HashMap` changes no caller.
 

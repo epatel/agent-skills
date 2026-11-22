@@ -1,6 +1,6 @@
 # CSS adapter
 
-Emit `tokens.css` from `design-tokens.json` as CSS custom properties. Goal: components reference semantic variables only; switching theme overrides just the semantic block.
+Emit `tokens.css` from `design-tokens.json` as CSS custom properties. Goal: components reference semantic variables only. Switching theme overrides just the semantic block.
 
 ## Structure
 
@@ -56,12 +56,12 @@ Emit two tiers so dark mode is a small diff:
 
 ## Rules
 
-- **Naming**: `color.text-primary` → `--color-text-primary`; `space.4` → `--space-4`; `radius.md` → `--radius-md`; `font.size.base` → `--font-size-base`. Mechanical, no abbreviation.
+- **Naming**: `color.text-primary` → `--color-text-primary`, `space.4` → `--space-4`, `radius.md` → `--radius-md`, `font.size.base` → `--font-size-base`. Mechanical, no abbreviation.
 - **Only semantic vars are overridden** in the dark/auto blocks. Primitives stay fixed. This keeps the dark block to the handful of names that actually flip.
-- **Theme switching** is a `data-theme` attribute on `<html>` (`data-theme="dark"` | `"light"` | absent = follow OS). Toggle in JS by setting/removing the attribute; persist the choice however the app already persists prefs.
+- **Theme switching** is a `data-theme` attribute on `<html>` (`data-theme="dark"` | `"light"` | absent = follow OS). Toggle in JS by setting/removing the attribute. Persist the choice however the app already persists prefs.
 - **Adding a theme**: emit another `:root[data-theme="x"]` block overriding the semantic names. No other change.
 - **Shadows**: emit as `--shadow-sm/md/lg`. If the dark theme softens elevation, override those vars in the dark block too.
 - **`color-scheme`** goes in every theme block (`light` / `dark`) so native form controls, scrollbars and the canvas follow the theme.
-- Dimensions carry units (`16px`); weights/line-heights are unitless numbers.
+- Dimensions carry units (`16px`). Weights/line-heights are unitless numbers.
 
 Keep the auto block's overrides identical to the explicit dark block — generate both from the same `semantic.dark` map to avoid drift.
