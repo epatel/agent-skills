@@ -25,6 +25,7 @@ Claude reads the `description` field in each `SKILL.md` to decide when a skill a
 | `review-agentic-setup` | Reviews and updates the agent configuration of a project. |
 | `double-check` | Reviews a change for completeness, correctness, safety, and simplicity, and verifies it. |
 | `minimal-repro` | Builds a small separate program with the project's versions to reproduce a bug, test a fix, or probe an API. |
+| `dx-boost` | Improves developer experience in short cycles: asks what hurts, checks a fresh clone, then fixes one pain point with the smallest change. |
 
 ### Thinking and writing
 
